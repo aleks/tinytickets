@@ -23,6 +23,23 @@ belong to the documentation site. Published pages use copies in `assets/screensh
 The builder replaces only an output directory with its generated-output marker.
 If a different `site/dist/` already exists, move it before building.
 
+### Canonical URLs and link previews
+
+Each page includes a canonical URL, Open Graph metadata, and a Twitter/X large-image
+card. Titles and descriptions are page-specific. The project-board screenshot is
+the shared preview image, with its dimensions and descriptive alternative text.
+
+Absolute metadata URLs default to `https://aleks.github.io/tinytickets/`. For another
+public host or path, set `SITE_URL` when building:
+
+```sh
+SITE_URL=https://example.com/docs/ npm --prefix site run build
+```
+
+Use the public deployment URL, not a local preview address. The URL must use HTTP
+or HTTPS and must not contain credentials, a query, or a fragment. Metadata does
+not enable deployment; preview images become public when the site is published.
+
 ## Preview
 
 ```sh
@@ -90,8 +107,9 @@ commit hashes. No personal token, application server, or database is required.
 The workflow follows the official
 [static Pages workflow](https://github.com/actions/starter-workflows/blob/main/pages/static.yml).
 
-All page and asset paths are relative. The same output works at a domain root or
-a GitHub project subpath. No base URL, server-side rendering, SPA fallback, API,
+Navigation and asset paths are relative. The same output works at a domain root or
+a GitHub project subpath. `SITE_URL` controls absolute sharing and canonical URLs,
+not navigation. No server-side rendering, SPA fallback, API,
 CDN, web fonts, analytics, or client-side JavaScript is required.
 
 Do not add a `CNAME` file for this project URL. The existing browser checks verify

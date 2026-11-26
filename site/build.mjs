@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile, access, realpath } from 'node:fs/pr
 import { fileURLToPath } from 'node:url'
 import { join, basename } from 'node:path'
 import { createPages, navigation, repository } from './content.mjs'
+import { defaultSiteURL, normalizeSiteURL, sharingMetadata } from './lib/metadata.mjs'
 
 export const source = fileURLToPath(new URL('.', import.meta.url))
 export const output = join(source, 'dist')
@@ -21,12 +22,13 @@ const exists = async (path) => {
   }
 }
 
-export async function build() {
+export async function build({ siteURL = process.env.SITE_URL ?? defaultSiteURL } = {}) {
   if ((await exists(output)) && !(await exists(join(output, marker)))) {
     throw new Error(
       'site/dist exists without the generated-output marker. Move it before building.',
     )
   }
+  const publicURL = normalizeSiteURL(siteURL)
   const manifest = JSON.parse(await readFile(join(screenshots, 'manifest.json'), 'utf8'))
   const images = new Map()
   for (const item of manifest.screenshots) {
@@ -36,6 +38,14 @@ export async function build() {
     if (!png.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])))
       throw new Error(`Invalid PNG: ${item.file}`)
     images.set(item.file, { width: png.readUInt32BE(16), height: png.readUInt32BE(20) })
+  }
+  const previewFile = '03-project-board.png'
+  const previewSize = images.get(previewFile)
+  if (!previewSize) throw new Error(`Missing social preview screenshot: ${previewFile}`)
+  const preview = {
+    file: previewFile,
+    ...previewSize,
+    alt: 'TinyTickets project board with epics, ticket statuses, dependencies, and live timers.',
   }
   const figure = (file, alt, caption) => {
     const size = images.get(file)
@@ -86,6 +96,7 @@ export async function build() {
   <meta name="description" content="${escape(page.description)}">
   <meta name="color-scheme" content="light dark">
   <title>${escape(page.title)} · TinyTickets documentation</title>
+  ${sharingMetadata(page, publicURL, preview)}
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>

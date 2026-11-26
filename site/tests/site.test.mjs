@@ -9,9 +9,11 @@ import { spawnSync } from 'node:child_process'
 import { once } from 'node:events'
 import { build } from '../build.mjs'
 import { siteServer } from '../lib/server.mjs'
+import { defaultSiteURL, normalizeSiteURL, sharingMetadata } from '../lib/metadata.mjs'
 
 const site = fileURLToPath(new URL('../', import.meta.url))
 const dist = join(site, 'dist')
+const publicURL = normalizeSiteURL(process.env.SITE_URL ?? defaultSiteURL)
 const manifest = JSON.parse(await readFile(join(dist, 'build.json'), 'utf8'))
 const pages = await Promise.all(
   manifest.pages.map(async (page) => ({
@@ -91,10 +93,82 @@ test('Connect has separate API and MCP references alongside the agent workflow',
   assert.match(mcp.html, /Streamable HTTP/)
 })
 
+test('every page has consistent canonical, Open Graph, and Twitter card metadata', async () => {
+  const png = await readFile(join(dist, 'assets/screenshots/03-project-board.png'))
+  const titles = new Set()
+  for (const { file, html } of pages) {
+    const canonical = new URL(file === 'index.html' ? './' : file, publicURL).href
+    assert.deepEqual(
+      [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((match) => match[1]),
+      [canonical],
+      file,
+    )
+    const tags = [...html.matchAll(/<meta (?:property|name)="((?:og:|twitter:)[^"]+)" content="([^"]*)">/g)]
+    const metadata = Object.fromEntries(tags.map((match) => [match[1], match[2]]))
+    assert.equal(tags.length, Object.keys(metadata).length, `Duplicate social tags in ${file}`)
+    const title = html.match(/<title>([^<]+)<\/title>/)[1]
+    const description = html.match(/<meta name="description" content="([^"]+)">/)[1]
+    assert.equal(metadata['og:title'], title)
+    assert.equal(metadata['twitter:title'], title)
+    assert.equal(metadata['og:description'], description)
+    assert.equal(metadata['twitter:description'], description)
+    assert.equal(metadata['og:url'], canonical)
+    assert.equal(metadata['og:type'], 'website')
+    assert.equal(metadata['og:site_name'], 'TinyTickets documentation')
+    assert.equal(metadata['twitter:card'], 'summary_large_image')
+    const image = new URL('assets/screenshots/03-project-board.png', publicURL).href
+    assert.equal(metadata['og:image'], image)
+    assert.equal(metadata['twitter:image'], image)
+    assert.equal(metadata['og:image:type'], 'image/png')
+    assert.equal(Number(metadata['og:image:width']), png.readUInt32BE(16))
+    assert.equal(Number(metadata['og:image:height']), png.readUInt32BE(20))
+    assert.ok(metadata['og:image:alt'].length > 20)
+    assert.equal(metadata['twitter:image:alt'], metadata['og:image:alt'])
+    titles.add(title)
+  }
+  assert.equal(titles.size, pages.length, 'Sharing titles must identify each page')
+})
+
+test('sharing metadata validates site URLs and escapes page text', async () => {
+  assert.equal(normalizeSiteURL('https://example.com/docs'), 'https://example.com/docs/')
+  assert.equal(normalizeSiteURL('https://example.com'), 'https://example.com/')
+  for (const value of ['not a URL', 'file:///docs/', 'javascript:alert(1)', 'https://user:pass@example.com/', 'https://example.com/?a=1', 'https://example.com/#fragment']) {
+    assert.throws(() => normalizeSiteURL(value))
+  }
+  const html = sharingMetadata(
+    { slug: 'escaped', title: 'A "title" <tag> & example', description: "A 'description' & <text>" },
+    'https://example.com/docs',
+    { file: 'board.png', width: 1600, height: 1050, alt: 'A "board" & details' },
+  )
+  assert.match(html, /content="A &quot;title&quot; &lt;tag&gt; &amp; example · TinyTickets documentation"/)
+  assert.match(html, /content="A &#39;description&#39; &amp; &lt;text&gt;"/)
+  assert.match(html, /content="A &quot;board&quot; &amp; details"/)
+  assert.match(html, /href="https:\/\/example.com\/docs\/escaped.html"/)
+  const before = await readFile(join(dist, 'index.html'))
+  await assert.rejects(build({ siteURL: 'file:///invalid/' }))
+  assert.deepEqual(await readFile(join(dist, 'index.html')), before)
+})
+
+test('alternate public hosts and subpaths apply to every canonical and preview URL', async () => {
+  try {
+    await build({ siteURL: 'https://example.com/nested/docs' })
+    for (const { file } of pages) {
+      const html = await readFile(join(dist, file), 'utf8')
+      const canonical = new URL(file === 'index.html' ? './' : file, 'https://example.com/nested/docs/').href
+      assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`))
+      assert.match(html, /content="https:\/\/example.com\/nested\/docs\/assets\/screenshots\/03-project-board.png"/)
+      assert.match(html, /href="assets\/style.css"/)
+    }
+  } finally {
+    await build({ siteURL: publicURL })
+  }
+})
+
 test('every local link, image and section target resolves inside the publish directory', async () => {
   let checked = 0
   for (const { file, html } of pages) {
     for (const [, raw] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      if (raw === new URL(file === 'index.html' ? './' : file, publicURL).href) continue
       if (raw.startsWith('https://')) {
         assert.equal(new URL(raw).hostname, 'github.com')
         continue
@@ -188,6 +262,7 @@ test('builder refuses to replace an output directory that it does not own', asyn
   t.after(() => rm(temp, { recursive: true, force: true }))
   await cp(join(site, 'build.mjs'), join(temp, 'build.mjs'))
   await cp(join(site, 'content.mjs'), join(temp, 'content.mjs'))
+  await cp(join(site, 'lib'), join(temp, 'lib'), { recursive: true })
   await mkdir(join(temp, 'dist'))
   await writeFile(join(temp, 'dist', 'keep.txt'), 'User file')
   const result = spawnSync(process.execPath, [join(temp, 'build.mjs')], { encoding: 'utf8' })
