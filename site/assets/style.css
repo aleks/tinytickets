@@ -262,7 +262,8 @@ pre code {
   border-color: var(--warning-line);
   background: var(--warning);
 }
-.table-scroll {
+.table-scroll,
+.table-wrap {
   overflow-x: auto;
   margin: 18px 0 24px;
 }

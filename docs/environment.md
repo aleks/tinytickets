@@ -95,4 +95,10 @@ Keep personal absolute paths out of shared configuration when they do not apply
 to other users. A project-scoped file can still contain machine-specific paths.
 Review it before a commit.
 
+## Back up and recover
+
+Use SQLite's online backup command, or stop every process that uses the database
+before copying the database and sidecars. Restore to a separate directory and
+check representative tickets, logs and history. Back up before upgrading.
+
 Next: select your agent from the [documentation index](README.md).

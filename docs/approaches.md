@@ -8,6 +8,9 @@ Add hooks only when you need checks outside the model's instructions.
 
 | Approach | Function | Limit |
 | --- | --- | --- |
+| MCP over stdio | Launch a trusted local binary | Requires filesystem access to the selected database |
+| MCP over HTTP | Connect to a running app | Keep the unauthenticated listener private |
+| JSON HTTP API | Send explicit requests from scripts | Check the result of an interrupted write before retrying |
 | MCP server instructions | Explain tools and shared workflow rules | A client can omit or limit these instructions |
 | Repository policy | Tell the agent when it must track work | The model can fail to follow the policy |
 | Skill | Give a reusable procedure when needed | The agent might not load it |

@@ -58,7 +58,8 @@ See [environment and security guidance](docs/environment.md) before remote use.
 - [Documentation index and agent setup](docs/README.md)
 - [Let an agent set up TinyTickets](docs/setup-for-agents.md)
 - [Repository work-tracking policy template](docs/templates/repository-policy.md)
-- [Application behavior, execution metrics, and API reference](docs/reference.md)
-- [Development and tests](docs/reference.md#development) ·
+- [Getting started](docs/getting-started.md) · [User guide and execution metrics](docs/user-guide.md)
+- [API and MCP reference](docs/reference.md)
+- [Development and tests](CONTRIBUTING.md) ·
   [Frontend guide](web/README.md)
 - [Documentation website: build and publishing](site/README.md)

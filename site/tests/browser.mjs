@@ -1,3 +1,4 @@
+import { app } from '../app.mjs'
 import assert from 'node:assert/strict'
 import { readFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -15,7 +16,7 @@ const errors = [],
   requests = []
 let checks = 0
 try {
-  for (const prefix of ['/', '/tinytickets/']) {
+  for (const prefix of ['/', `/${app.id}/`]) {
     const server = siteServer(dist, prefix)
     server.listen(0, '127.0.0.1')
     await once(server, 'listening')
@@ -26,6 +27,8 @@ try {
         { mobile: false, theme: 'dark', width: 1440 },
         { mobile: true, theme: 'light', width: 320 },
         { mobile: true, theme: 'dark', width: 390 },
+        { mobile: true, theme: 'light', width: 390 },
+        { mobile: true, theme: 'dark', width: 320 },
       ]) {
         const context = await browser.newContext({
           viewport: { width, height: mobile ? 844 : 1050 },
@@ -81,8 +84,7 @@ try {
             await page.getByRole('link', { name: 'Skip to content', exact: true }).focus()
             await page.keyboard.press('Enter')
             await expect(page.locator('main')).toBeFocused()
-            const image = page.getByRole('img').first()
-            if (await image.count()) {
+            for (const image of await page.getByRole('img').all()) {
               await image.scrollIntoViewIfNeeded()
               await expect(image).toBeVisible()
               await expect
@@ -99,13 +101,13 @@ try {
             .getByRole('link')
             .last()
           await next.click()
-          await expect(page).toHaveURL(origin + prefix + 'start.html')
+          await expect(page).toHaveURL(origin + prefix + 'getting-started.html')
           checks++
           if (process.env.SITE_SCREENSHOTS && prefix === '/') {
             await mkdir(process.env.SITE_SCREENSHOTS, { recursive: true })
             for (const file of mobile
-              ? ['index.html', 'screenshots.html']
-              : ['index.html', 'dependencies.html', 'api.html', 'mcp.html', 'agents.html']) {
+              ? ['index.html', 'writing.html']
+              : ['index.html', 'writing.html', 'api.html', 'mcp.html', 'agents.html']) {
               await page.goto(origin + prefix + file)
               const images = await page.locator('main img').all()
               for (const image of images) {

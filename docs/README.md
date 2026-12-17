@@ -1,10 +1,18 @@
-# Documentation
+# TinyTickets documentation
 
-Use TinyTickets to track work done by coding agents.
-Connect the agent through Model Context Protocol (MCP).
-Then give the agent a work-tracking policy.
+Track work with projects, epics, tickets, dependencies and review handoffs.
 
 ## Start here
+
+- [Getting started](getting-started.md)
+- [User guide](user-guide.md)
+- [Environment and safety](environment.md)
+
+## Connect
+
+- [HTTP API](reference.md#http-api) · [MCP tools](reference.md#mcp) · [Safe agent use](reference.md#safe-agent-use)
+
+## Client guides
 
 1. Read [Choose an approach](approaches.md).
 2. Follow [Prepare the environment](environment.md).
@@ -41,7 +49,9 @@ Give it access to the linked guides and templates, not only the setup page.
 - [Repository policy template](templates/repository-policy.md)
 - [Optional skill template](templates/tinytickets-skill/SKILL.md)
 - [Hooks and plugins](hooks-and-plugins.md)
-- [Application, API, and development reference](reference.md)
+- [API and MCP reference](reference.md)
+- [Contributing](../CONTRIBUTING.md)
+- [Documentation website](../site/README.md)
 
 ## Writing style
 

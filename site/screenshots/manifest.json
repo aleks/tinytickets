@@ -49,7 +49,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Workspace overview: active epics, mixed statuses, blockers and live timers",
+      "caption": "Workspace overview"
     },
     {
       "file": "02-projects.png",
@@ -61,7 +63,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Three projects and their visible epic counts",
+      "caption": "Three projects and their visible epic counts"
     },
     {
       "file": "03-project-board.png",
@@ -73,7 +77,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Northstar project board with ready, blocked, active, review and completed work",
+      "caption": "Northstar project board with ready, blocked, active, review and completed work"
     },
     {
       "file": "04-platform-board-dark.png",
@@ -85,7 +91,9 @@
       },
       "theme": "dark",
       "accent": "slate",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Atlas platform board in dark Slate appearance",
+      "caption": "Atlas platform board in dark Slate appearance"
     },
     {
       "file": "05-epic-board.png",
@@ -97,7 +105,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "A focused epic board",
+      "caption": "A focused epic board"
     },
     {
       "file": "06-ticket-markdown-mermaid.png",
@@ -109,7 +119,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Full ticket with Markdown, checklist, table, Mermaid diagram and linked details",
+      "caption": "Full ticket with Markdown, checklist, table, Mermaid diagram and linked details"
     },
     {
       "file": "07-work-log-review-handoff.png",
@@ -121,7 +133,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "element"
+      "capture": "element",
+      "alt": "Append-only work log and structured review handoff",
+      "caption": "Append-only work log and structured review handoff"
     },
     {
       "file": "08-dependency-map.png",
@@ -133,7 +147,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Dependency graph with ready work, fork/join blockers and linked archive/external context",
+      "caption": "Dependency graph with ready work, fork/join blockers and linked archive/external context"
     },
     {
       "file": "09-dependency-chain-dark.png",
@@ -145,7 +161,9 @@
       },
       "theme": "dark",
       "accent": "slate",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Selected release dependency chain with cross-project platform prerequisite",
+      "caption": "Selected release dependency chain with cross-project platform prerequisite"
     },
     {
       "file": "10-execution-insights.png",
@@ -157,7 +175,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Execution metrics, observed work/review timeline and real completion activity",
+      "caption": "Execution metrics, observed work/review timeline and real completion activity"
     },
     {
       "file": "11-platform-progress-dark.png",
@@ -169,7 +189,9 @@
       },
       "theme": "dark",
       "accent": "slate",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Platform progress and ongoing work/review intervals in dark mode",
+      "caption": "Platform progress and ongoing work/review intervals in dark mode"
     },
     {
       "file": "12-epics-and-archives.png",
@@ -181,7 +203,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "All epics with their preserved archived work",
+      "caption": "All epics with their preserved archived work"
     },
     {
       "file": "13-project-archives-toggle.png",
@@ -193,7 +217,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Archived epics combined into the project epic list",
+      "caption": "Archived epics combined into the project epic list"
     },
     {
       "file": "14-archived-epic.png",
@@ -205,7 +231,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Direct access to an archived epic and its preserved completed work",
+      "caption": "Direct access to an archived epic and its preserved completed work"
     },
     {
       "file": "15-ticket-editor.png",
@@ -217,7 +245,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "viewport"
+      "capture": "viewport",
+      "alt": "Ticket editor with status, epic and dependency controls",
+      "caption": "Ticket editor with status, epic and dependency controls"
     },
     {
       "file": "16-safe-force-delete.png",
@@ -229,7 +259,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "viewport"
+      "capture": "viewport",
+      "alt": "Force-delete confirmation previews impact without deleting demo content",
+      "caption": "Force-delete confirmation previews impact without deleting demo content"
     },
     {
       "file": "17-appearance-controls-dark.png",
@@ -241,7 +273,9 @@
       },
       "theme": "dark",
       "accent": "slate",
-      "capture": "viewport"
+      "capture": "viewport",
+      "alt": "Theme and accent preferences in dark mode",
+      "caption": "Theme and accent preferences in dark mode"
     },
     {
       "file": "18-mobile-ticket.png",
@@ -253,7 +287,9 @@
       },
       "theme": "light",
       "accent": "sage",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Responsive ticket details, rich description and work log",
+      "caption": "Responsive ticket details, rich description and work log"
     },
     {
       "file": "19-mobile-review-dark.png",
@@ -265,7 +301,9 @@
       },
       "theme": "dark",
       "accent": "slate",
-      "capture": "full-page"
+      "capture": "full-page",
+      "alt": "Mobile review handoff, chronology and details in dark mode",
+      "caption": "Mobile review handoff, chronology and details in dark mode"
     }
   ],
   "pageErrors": [],

@@ -7,6 +7,11 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'docs/**'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+      - 'web/README.md'
+      - 'web/public/paper-trail.svg'
       - '.github/workflows/documentation.yml'
   workflow_dispatch:
 

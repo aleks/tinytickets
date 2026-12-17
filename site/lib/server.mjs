@@ -43,6 +43,8 @@ export function siteServer(directory, prefix = '/') {
           '.json': 'application/json',
           '.svg': 'image/svg+xml',
           '.png': 'image/png',
+          '.md': 'text/plain; charset=utf-8',
+          '.txt': 'text/plain; charset=utf-8',
         }[extname(file)] || 'application/octet-stream'
       response.writeHead(200, {
         'Content-Type': mime,

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "check": "npm run build && node --test tests/*.test.mjs",
+    "check": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "preview": "node preview.mjs",
     "dev": "npm run build && npm run preview"
